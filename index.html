@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ระบบวิเคราะห์อุบัติเหตุร้ายแรงบนท้องถนนในไทย</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Kanit", "sans-serif"] },
+            colors: {
+              "dark-bg": "#111827",
+              "dark-card": "#1F2937",
+              brand: "#38BDF8",
+              "brand-hover": "#0EA5E9",
+              "light-text": "#D1D5DB",
+              "heading-text": "#F9FAFB",
+              "danger-text": "#FCA5A5",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .card-shadow {
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body class="bg-dark-bg text-light-text leading-relaxed font-sans">
+    <div class="min-h-screen flex flex-col">
+      <header
+        class="bg-dark-card/80 backdrop-blur-sm border-b border-gray-700 sticky top-0 z-10"
+      >
+        <div
+          class="container mx-auto px-4 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+        >
+          <div>
+            <h1 class="text-2xl font-bold text-heading-text">
+              ระบบวิเคราะห์อุบัติเหตุร้ายแรงบนท้องถนนในไทย
+            </h1>
+            <p class="text-sm text-light-text">
+              รายงานและภาพรวมข้อมูลการเสียชีวิตจากอุบัติเหตุ (2011–2022)
+            </p>
+          </div>
+          <div class="flex items-center gap-6">
+            <a
+              href="#dashboard-section"
+              class="text-sm font-medium text-light-text hover:text-brand transition-colors"
+              >สถิติภาพรวม</a
+            >
+            <a
+              href="#comparison-section"
+              class="text-sm font-medium text-light-text hover:text-brand transition-colors"
+              >เปรียบเทียบข้อมูล</a
+            >
+            <a
+              href="#analysis-summary-section"
+              class="text-sm font-medium text-light-text hover:text-brand transition-colors"
+              >สรุปผลวิเคราะห์</a
+            >
+            <a
+              href="files/thailand_fatal_road_accident_2011_2022.csv"
+              download
+              class="inline-flex items-center gap-2 px-4 py-2 bg-brand text-dark-bg text-sm font-bold rounded-lg hover:bg-brand-hover transition-all duration-300 card-shadow"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              ดาวน์โหลดข้อมูล
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="container mx-auto px-4 py-8 flex-grow">
+        <section
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+        >
+          <div class="bg-dark-card p-5 rounded-xl card-shadow">
+            <p class="text-sm text-light-text">ยอดผู้เสียชีวิตรวม</p>
+            <p class="text-3xl font-bold text-danger-text mt-1">82,792</p>
+            <p class="text-xs text-gray-500 mt-2">ข้อมูลสะสม 2011-2022</p>
+          </div>
+          <div class="bg-dark-card p-5 rounded-xl card-shadow">
+            <p class="text-sm text-light-text">จังหวัดสูงสุด</p>
+            <p class="text-2xl font-bold text-heading-text mt-1">
+              กรุงเทพมหานคร
+            </p>
+            <p class="text-xs text-gray-500 mt-2">
+              จังหวัดที่มีผู้เสียชีวิตมากที่สุด
+            </p>
+          </div>
+          <div class="bg-dark-card p-5 rounded-xl card-shadow">
+            <p class="text-sm text-light-text">ยานพาหนะที่เกิดเหตุสูงสุด</p>
+            <p class="text-2xl font-bold text-heading-text mt-1">มอเตอร์ไซค์</p>
+            <p class="text-xs text-gray-500 mt-2">
+              ประเภทพาหนะที่เกี่ยวข้องมากที่สุด
+            </p>
+          </div>
+          <div class="bg-dark-card p-5 rounded-xl card-shadow">
+            <p class="text-sm text-light-text">ช่วงเวลาที่เสี่ยงที่สุด</p>
+            <p class="text-2xl font-bold text-heading-text mt-1">
+              18:00 - 23:59 น.
+            </p>
+            <p class="text-xs text-gray-500 mt-2">
+              ช่วงเวลาที่เกิดอุบัติเหตุสูงสุด
+            </p>
+          </div>
+        </section>
+
+        <section id="dashboard-section" class="mb-8">
+          <div class="bg-dark-card rounded-xl overflow-hidden card-shadow">
+            <div class="px-6 py-4 border-b border-gray-700">
+              <h2 class="text-lg font-bold text-heading-text">
+                แดชบอร์ดภาพรวมเชิงโต้ตอบ (Interactive Dashboard)
+              </h2>
+              <p class="text-sm text-light-text">
+                สำรวจข้อมูลภาพรวม: แผนที่, กราฟรายเดือน, แนวโน้ม และอื่นๆ
+              </p>
+            </div>
+            <div class="p-4 bg-dark-bg">
+              <iframe
+                title="test"
+                src="https://app.powerbi.com/view?r=eyJrIjoiZmE4NTJmODMtNzM5Zi00ODk2LWI4OGItOGQ3YmYyZjgxYjQxIiwidCI6ImZkMjA2NzE1LTc1MDktNGFlNS05Yjk2LTc2YmI5Nzg4NmE4NCIsImMiOjEwfQ%3D%3D&pageName=37794ae5870dbc271d39"
+                class="w-full h-[600px] md:h-[720px] border-0 rounded-lg"
+                frameborder="0"
+                allowfullscreen="true"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+
+        <section id="comparison-section" class="mb-8">
+          <div class="bg-dark-card rounded-xl overflow-hidden card-shadow">
+            <div class="px-6 py-4 border-b border-gray-700">
+              <h2 class="text-lg font-bold text-heading-text">
+                เปรียบเทียบข้อมูลระหว่างพื้นที่/ช่วงเวลา
+              </h2>
+              <p class="text-sm text-light-text">
+                เลือกเงื่อนไข 2 ชุดเพื่อเปรียบเทียบข้อมูล เช่น กรุงเทพฯ ปี 2020
+                vs เชียงใหม่ ปี 2022
+              </p>
+            </div>
+            <div class="p-4 bg-dark-bg">
+              <iframe
+                title="test"
+                src="https://app.powerbi.com/view?r=eyJrIjoiZmE4NTJmODMtNzM5Zi00ODk2LWI4OGItOGQ3YmYyZjgxYjQxIiwidCI6ImZkMjA2NzE1LTc1MDktNGFlNS05Yjk2LTc2YmI5Nzg4NmE4NCIsImMiOjEwfQ%3D%3D&pageName=7ac1f065d8d14c0bcb10"
+                class="w-full h-[600px] md:h-[720px] border-0 rounded-lg"
+                frameborder="0"
+                allowfullscreen="true"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="analysis-summary-section"
+          class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8"
+        >
+          <div class="lg:col-span-2 space-y-8">
+            <div>
+              <h3 class="text-2xl font-bold text-heading-text">
+                ข้อค้นพบจากการวิเคราะห์ด้วย Excel
+              </h3>
+              <p class="text-light-text mt-1">
+                สรุปประเด็นสำคัญทางสถิติที่ได้จากการวิเคราะห์ข้อมูลด้วย Excel
+                Analysis ToolPak
+              </p>
+            </div>
+
+            <div class="bg-dark-card p-6 rounded-xl card-shadow">
+              <h4 class="font-semibold text-brand mb-3">
+                1. สถิติเชิงพรรณนา (Descriptive Statistics)
+              </h4>
+              <div class="flex flex-col md:flex-row gap-6 items-center">
+                <img
+                  src="images/descriptive_stats.png"
+                  alt="ตารางสรุปสถิติจาก Excel"
+                  class="w-full md:w-1/2 rounded-lg shadow-md border border-gray-700"
+                />
+                <div class="text-sm text-light-text space-y-3 flex-1">
+                  <p>
+                    •
+                    <span class="font-semibold text-white"
+                      >อายุเฉลี่ยผู้ประสบเหตุ:</span
+                    >
+                    อยู่ที่ประมาณ <strong>37 ปี</strong>
+                  </p>
+                  <p>
+                    •
+                    <span class="font-semibold text-white"
+                      >อายุที่เกิดเหตุบ่อยที่สุด:</span
+                    >
+                    คือ
+                    <strong>19 ปี</strong>
+                    ซึ่งชี้ให้เห็นถึงกลุ่มเสี่ยงที่เป็นวัยรุ่นและวัยทำงานตอนต้น
+                  </p>
+                  <p>
+                    •
+                    <span class="font-semibold text-white"
+                      >ชั่วโมงที่เกิดเหตุบ่อยที่สุด:</span
+                    >
+                    คือเวลา
+                    <strong>19:00 น. (1 ทุ่ม)</strong>
+                    ซึ่งเป็นช่วงเวลาหัวค่ำหลังเลิกงาน
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-dark-card p-6 rounded-xl card-shadow">
+              <h4 class="font-semibold text-brand mb-3">
+                2. การกระจายตัวและความถี่ (Frequency Distribution)
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <img
+                  src="images/age_Histogram.png"
+                  alt="กราฟแสดงอุบัติเหตุตามกลุ่มอายุ"
+                  class="rounded-lg shadow-md border border-gray-700"
+                />
+                <img
+                  src="images/hour_Histogram.png"
+                  alt="กราฟแสดงอุบัติเหตุตามเวลา"
+                  class="rounded-lg shadow-md border border-gray-700"
+                />
+                <img
+                  src="images/time_period_chart.png"
+                  alt="กราฟแสดงอุบัติเหตุตามช่วงเวลา"
+                  class="rounded-lg shadow-md border border-gray-700"
+                />
+              </div>
+              <p class="text-sm text-light-text mt-4">
+                • กราฟยืนยันว่าอุบัติเหตุเกิดหนาแน่นที่สุดในกลุ่ม
+                <strong>"เยาวชน/วัยรุ่นตอนต้น"</strong> และ
+                <strong>"วัยทำงาน"</strong> และเกิดขึ้นสูงสุดในช่วง
+                <strong>"เย็น/ค่ำ"</strong> อย่างชัดเจน
+              </p>
+            </div>
+
+            <div class="bg-dark-card p-6 rounded-xl card-shadow">
+              <h4 class="font-semibold text-brand mb-3">
+                3. การทดสอบความแปรปรวน (ANOVA)
+              </h4>
+              <div class="flex flex-col md:flex-row gap-6 items-center">
+                <img
+                  src="images/anova_results.png"
+                  alt="ตารางสรุปผล ANOVA"
+                  class="w-full md:w-2/3 rounded-lg shadow-md border border-gray-700"
+                />
+                <div class="text-sm text-light-text space-y-3 flex-1">
+                  <p>
+                    •
+                    <span class="font-semibold text-white">ผลการทดสอบ:</span>
+                    ยืนยันอย่างมีนัยสำคัญทางสถิติ (P-value ≈ 0) ว่า
+                    <strong
+                      >อายุเฉลี่ยของผู้ประสบเหตุมีความสัมพันธ์กับประเภทของยานพาหนะ</strong
+                    >
+                    อย่างชัดเจน
+                  </p>
+                  <p>
+                    •
+                    <span class="font-semibold text-white">ข้อมูลเชิงลึก:</span>
+                    กลุ่ม <strong>"คนเดินเท้า"</strong> มีอายุเฉลี่ยสูงสุด (≈ 45
+                    ปี) ขณะที่กลุ่ม
+                    <strong>"ไม่ทราบยานพาหนะ"</strong> มีอายุเฉลี่ยต่ำที่สุด (≈
+                    35 ปี) ซึ่งสะท้อนถึงโปรไฟล์ความเสี่ยงที่แตกต่างกัน
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-dark-card p-6 rounded-xl card-shadow">
+              <h4 class="font-semibold text-brand mb-3">
+                4. การพยากรณ์แนวโน้ม (Regression Analysis)
+              </h4>
+              <div class="flex flex-col md:flex-row gap-6 items-center">
+                <img
+                  src="images/regression_chart.png"
+                  alt="กราฟแนวโน้ม Regression"
+                  class="w-full md:w-1/2 rounded-lg shadow-md border border-gray-700"
+                />
+                <div class="text-sm text-light-text space-y-3 flex-1">
+                  <p>
+                    •
+                    <span class="font-semibold text-white">ทิศทางแนวโน้ม:</span>
+                    แบบจำลองแสดงให้เห็นว่าแนวโน้มอุบัติเหตุมีทิศทาง
+                    <strong>เพิ่มขึ้นเล็กน้อย</strong> ตลอดช่วงปี 2011-2022
+                  </p>
+                  <p>
+                    •
+                    <span class="font-semibold text-white">ข้อสรุปสำคัญ:</span>
+                    อย่างไรก็ตาม ค่า R² ที่ต่ำ (0.1179) บ่งชี้ว่าตัวแปร "ปี"
+                    เพียงอย่างเดียว
+                    <strong
+                      >ไม่สามารถใช้อธิบายความผันผวนของอุบัติเหตุได้ดีนัก</strong
+                    >
+                    และมีปัจจัยอื่นที่ซับซ้อนกว่าเข้ามาเกี่ยวข้อง
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="space-y-6">
+            <div class="bg-dark-card p-6 rounded-xl card-shadow">
+              <h4 class="font-bold text-lg text-heading-text">
+                เกี่ยวกับโปรเจค
+              </h4>
+              <p class="text-sm text-light-text mt-2">
+                ระบบนี้จัดทำขึ้นเพื่อวิเคราะห์และนำเสนอข้อมูลอุบัติเหตุร้ายแรงบนท้องถนนในประเทศไทย
+                โดยมีวัตถุประสงค์เพื่อสร้างความตระหนักรู้และเป็นข้อมูลประกอบการวางแผนป้องกันอุบัติเหตุ
+              </p>
+              <ul
+                class="text-sm text-light-text mt-4 space-y-2 list-disc list-inside"
+              >
+                <li>ใช้ข้อมูลจาก Public Dataset Kaggle</li>
+                <li>วิเคราะห์ด้วย Excel & Power BI</li>
+                <li>นำเสนอผ่าน Web Application</li>
+              </ul>
+            </div>
+
+            <div class="bg-dark-card p-6 rounded-xl card-shadow">
+              <h4 class="font-bold text-lg text-heading-text">
+                รายงานฉบับสมบูรณ์
+              </h4>
+              <p class="text-sm text-light-text mt-2">
+                ดาวน์โหลดรายงานสรุปโครงการฉบับเต็มในรูปแบบไฟล์ PDF
+                ซึ่งรวบรวมขั้นตอนการเตรียมข้อมูลและการวิเคราะห์เชิงสถิติทั้งหมด
+              </p>
+              <a
+                href="files/Project_Report.pdf"
+                download
+                class="mt-4 inline-flex w-full items-center justify-center gap-2 px-4 py-3 bg-brand text-dark-bg text-sm font-bold rounded-lg hover:bg-brand-hover transition-all duration-300 card-shadow"
+              >
+                <svg
+                  xmlns="http://www.w.org/2000/svg"
+                  class="h-5 w-5"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2-2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                ดาวน์โหลดรายงาน (PDF)
+              </a>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="bg-dark-card border-t border-gray-700 mt-8">
+        <div
+          class="container mx-auto px-4 py-5 text-xs text-light-text text-center"
+        >
+          โปรเจคนี้เป็นส่วนหนึ่งของการศึกษาในรายวิชา Data analysis with Analysis
+          Tools | ข้อมูลจาก Public Dataset Kaggle ใช้เพื่อการวิเคราะห์เท่านั้น
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
